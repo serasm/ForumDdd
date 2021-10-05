@@ -1,6 +1,8 @@
-﻿namespace Forum.Domain.User.Rules
+﻿using Forum.Domain.Shared;
+
+namespace Forum.Domain.User.Rules
 {
-    public class UserEmailMustBeUnique
+    public class UserEmailMustBeUnique : IBusinessRule
     {
         private readonly IEmailAddressUniqueChecker _uniqueChecker;
         private readonly string _email;

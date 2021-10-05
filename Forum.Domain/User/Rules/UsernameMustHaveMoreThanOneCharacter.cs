@@ -1,6 +1,8 @@
-﻿namespace Forum.Domain.User.Rules
+﻿using Forum.Domain.Shared;
+
+namespace Forum.Domain.User.Rules
 {
-    public class UsernameMustHaveMoreThanOneCharacter
+    public class UsernameMustHaveMoreThanOneCharacter : IBusinessRule
     {
         private readonly string _userName;
 
@@ -11,7 +13,7 @@
             this._userName = username;
         }
 
-        public string Message = "Username must have more than one character";
+        public string Message => "Username must have more than one character";
 
         public bool IsBroken()
         {

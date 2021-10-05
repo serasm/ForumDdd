@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Forum.Domain.Shared;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Forum.Domain.User.Rules
 {
-    public class UserAccountPasswordMustHaveAtLeastOneCapitalLetter
+    public class UserAccountPasswordMustHaveAtLeastOneCapitalLetter : IBusinessRule
     {
         private readonly string _password;
 

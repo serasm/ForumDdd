@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Forum.Domain.Shared;
+using System;
 
 namespace Forum.Domain.User.Rules
 {
-    public class UserMustBeAtLeast12YearsOld
+    public class UserMustBeAtLeast12YearsOld : IBusinessRule
     {
         private DateTime _dateOfBirth;
 
