@@ -1,4 +1,4 @@
-﻿using Forum.Domain.Shared;
+﻿using Forum.Domain.Shared.Business;
 using Forum.Domain.User.Rules;
 using Forum.Domain.User.UserDetails;
 using System;
