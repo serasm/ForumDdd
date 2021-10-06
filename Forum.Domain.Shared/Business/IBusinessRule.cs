@@ -1,4 +1,4 @@
-﻿namespace Forum.Domain.Shared
+﻿namespace Forum.Domain.Shared.Business
 {
     public interface IBusinessRule
     {

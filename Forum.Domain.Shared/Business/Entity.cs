@@ -1,4 +1,4 @@
-﻿namespace Forum.Domain.Shared
+﻿namespace Forum.Domain.Shared.Business
 {
     public abstract class Entity
     {
@@ -6,8 +6,7 @@
         {
             if (rule.IsBroken())
             {
-                // TODO: coś przekazać
-                throw new BusinessRuleValidationException();
+                throw new BusinessRuleValidationException(rule);
             }
         }
     }
