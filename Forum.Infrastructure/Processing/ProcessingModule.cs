@@ -10,6 +10,7 @@ namespace Forum.Infrastructure.Processing
             )
         {
             services.AddTransient<ICommandsScheduler, CommandsScheduler>();
+            services.AddTransient<IDomainEventsDispatcher, DomainEventsDispatcher>();
 
             return services;
         }
