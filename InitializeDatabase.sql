@@ -1,0 +1,51 @@
+﻿CREATE SCHEMA forum AUTHORIZATION dbo
+GO
+
+CREATE TABLE forum.Users
+(
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[UniqueId] UNIQUEIDENTIFIER NOT NULL,
+	[EmailAddress] VARCHAR(255) NOT NULL,
+	[WelcomeEmailWasSend] BIT NOT NULL
+)
+GO
+
+CREATE TABLE forum.Credentials
+(
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[UserId] INT NOT NULL,
+	[UserName] VARCHAR(255) NULL,
+	[Password] VARCHAR(250) NULL,
+	[PasswordExpirationDate] DATETIME2 NULL
+)
+GO
+
+CREATE TABLE forum.Details
+(
+	[Id] INT IDENTITY(1,1) PRIMARY KEY,
+	[UserId] INT NOT NULL,
+	[DateOfBirth] DATE NULL,
+	[FirstName] VARCHAR(50) NULL,
+	[MiddleName] VARCHAR(50) NULL,
+	[LastName] VARCHAR(150) NULL,
+	[BuildingNumber] VARCHAR(25) NULL,
+	[FlatNumber] INT NULL,
+	[PostCode] VARCHAR(25) NULL,
+	[Street] VARCHAR(150) NULL,
+	[Town] VARCHAR(150) NULL
+)
+GO
+
+CREATE SCHEMA app AUTHORIZATION dbo
+GO
+
+CREATE TABLE app.InternalCommands
+(
+	[Id] UNIQUEIDENTIFIER NOT NULL,
+	[EnqueueDate] DATETIME2 NOT NULL,
+	[Type] VARCHAR(255) NOT NULL,
+	[Data] VARCHAR(MAX) NOT NULL,
+	[ProcessDate] DATETIME2 NULL,
+	CONSTRAINT [PK_app_InternalCommands_Id] PRIMARY KEY ([Id] ASC)
+)
+GO

@@ -1,4 +1,4 @@
-﻿namespace Forum.Domain.User
+﻿namespace Forum.Application.Configuration.Password
 {
     public interface IPasswordGenerator
     {

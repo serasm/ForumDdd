@@ -9,7 +9,15 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Forum.Domain.Shared", "Foru
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Forum.Infrastructure", "Forum.Infrastructure\Forum.Infrastructure.csproj", "{2CF990F1-ECEA-49FF-B588-8C1C6CE920DC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Forum.Api", "Forum.Api\Forum.Api.csproj", "{BFC29D70-4695-4967-AB6B-3E1B3A6EA43C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Forum.Api", "Forum.Api\Forum.Api.csproj", "{BFC29D70-4695-4967-AB6B-3E1B3A6EA43C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Forum.Application", "Forum.Application\Forum.Application.csproj", "{43F80E41-E588-44CA-A333-8E96AA9F2262}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dbo", "Dbo", "{98A544A3-67E3-49F8-AC38-6AEC688D9A22}"
+	ProjectSection(SolutionItems) = preProject
+		DropTables.sql = DropTables.sql
+		InitializeDatabase.sql = InitializeDatabase.sql
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +41,10 @@ Global
 		{BFC29D70-4695-4967-AB6B-3E1B3A6EA43C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BFC29D70-4695-4967-AB6B-3E1B3A6EA43C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BFC29D70-4695-4967-AB6B-3E1B3A6EA43C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{43F80E41-E588-44CA-A333-8E96AA9F2262}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43F80E41-E588-44CA-A333-8E96AA9F2262}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43F80E41-E588-44CA-A333-8E96AA9F2262}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43F80E41-E588-44CA-A333-8E96AA9F2262}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

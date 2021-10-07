@@ -6,6 +6,8 @@
         public string MiddleName { get; }
         public string LastName { get; }
 
+        protected IdentificationData() {}
+
         private IdentificationData(
             string firstName,
             string middleName,

@@ -3,6 +3,6 @@
     internal sealed class SchemaNames
     {
         internal const string Application = "app";
-        internal const string Users = "users";
+        internal const string Forum = "forum";
     }
 }

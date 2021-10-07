@@ -1,4 +1,5 @@
 ﻿using Forum.Domain.Shared.Business;
+using Forum.Domain.User.Events;
 using Forum.Domain.User.Rules;
 using Forum.Domain.User.UserDetails;
 using System;
@@ -18,17 +19,23 @@ namespace Forum.Domain.User
 
         private bool _welcomeEmailWasSend;
 
+        protected User() { }
+
         private User(
             string email,
             string name
             )
         {
+            this.UniqueId = Guid.NewGuid();
             this._emailAddress = email;
             this._credentials = AuthCredentials.Create(name);
             this._welcomeEmailWasSend = false;
+
+            this.AddDomainEvent(new UserRegisteredEvent(this.UniqueId));
+            this.AddDomainEvent(new UserPasswordEvent(this.UniqueId));
         }
 
-        public static User Create(
+        public static User Register(
             string email,
             string name,
             IEmailAddressUniqueChecker uniqueChecker
@@ -50,6 +57,11 @@ namespace Forum.Domain.User
             CheckRule(new UserAccountPasswordMustHaveAtLeastOneSymbol(newPassword));
 
             this._credentials.SetPassword(newPassword);
+        }
+
+        public void MarkAsWelcomed()
+        {
+            this._welcomeEmailWasSend = true;
         }
     }
 }

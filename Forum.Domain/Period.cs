@@ -1,4 +1,4 @@
-﻿namespace Forum.Domain.User
+﻿namespace Forum.Domain
 {
     public enum Period
     {

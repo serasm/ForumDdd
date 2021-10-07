@@ -7,6 +7,8 @@ namespace Forum.Infrastructure.Database
     {
         public DbSet<User> Users { get; set; }
 
+        public UsersContext() : base() {}
+
         public UsersContext(DbContextOptions<UsersContext> options) : base(options)
         {
         }

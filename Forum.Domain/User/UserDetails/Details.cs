@@ -11,6 +11,8 @@ namespace Forum.Domain.User.UserDetails
 
         private DateTime? _dateOfBirth;
 
+        protected Details() {}
+
         private Details(
             Address address,
             IdentificationData identificationData,

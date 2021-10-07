@@ -1,8 +1,9 @@
-﻿using System.Linq;
+﻿using Forum.Application.Configuration.Password;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Forum.Domain.User
+namespace Forum.Infrastructure.Domain
 {
     public class PasswordGenerator : IPasswordGenerator
     {
@@ -20,21 +21,21 @@ namespace Forum.Domain.User
             int passwordLength = 20
             )
         {
-            this.PasswordLength = passwordLength;
+            PasswordLength = passwordLength;
 
-            this.Provider = new RNGCryptoServiceProvider();
+            Provider = new RNGCryptoServiceProvider();
         }
 
-        public string Generate()
+        /*public string Generate()
         {
             StringBuilder sb = new StringBuilder();
-            for(int i = 0; i < PasswordLength; i++)
+            for (int i = 0; i < PasswordLength; i++)
             {
                 sb = sb.Append(GenerateChar(AllChar));
             }
 
             return sb.ToString();
-        }
+        }*/
 
         private char GenerateChar(string availableChars)
         {
@@ -42,11 +43,16 @@ namespace Forum.Domain.User
             char c;
             do
             {
-                this.Provider.GetBytes(byteArray);
+                Provider.GetBytes(byteArray);
                 c = (char)byteArray[0];
             } while (!availableChars.Any(x => x == c));
 
             return c;
+        }
+
+        public string Generate()
+        {
+            return "1!asAS";
         }
     }
 }

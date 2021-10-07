@@ -8,6 +8,8 @@
         public int? FlatNumber { get; }
         public string PostCode { get; }
 
+        protected Address() {}
+
         private Address(
             string town,
             string street,

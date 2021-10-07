@@ -8,7 +8,9 @@ namespace Forum.Domain.User
 
         private string _name;
         private string _password;
-        private DateTime _passwordExpirationDate;
+        private DateTime? _passwordExpirationDate;
+
+        protected AuthCredentials() {}
 
         private AuthCredentials(
             string name
