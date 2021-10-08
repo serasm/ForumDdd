@@ -1,4 +1,5 @@
-﻿using Forum.Application.Configuration.DomainEvents;
+﻿using Forum.Application;
+using Forum.Application.Configuration.DomainEvents;
 using Forum.Domain.Shared.Business;
 using Forum.Domain.Shared.Events;
 using Forum.Infrastructure.Database;
@@ -7,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Reflection.Metadata;
 using System.Text;
 using System.Threading.Tasks;
@@ -44,8 +46,14 @@ namespace Forum.Infrastructure.Processing
                 .Select(async (domainEvent) =>
                 {
                     var genericDispatcherType = typeof(DomainEventNotificationBase<>).MakeGenericType(domainEvent.GetType());
+
+                    var result = Assembly
+                        .GetAssembly(typeof(DomainEventBase))
+                        .GetTypes()
+                        .Where(myType => myType.IsClass && !myType.IsAbstract && myType.IsSubclassOf(typeof(DomainEventNotificationBase<>)));
+
                     var domainEventNotification = (IDomainEventNotification<IDomainEvent>)Activator.CreateInstance(genericDispatcherType, domainEvent);
-                    await _mediator.Publish( domainEventNotification);
+                    await _mediator.Publish(domainEventNotification);
                 });
 
             await Task.WhenAll(tasks);
