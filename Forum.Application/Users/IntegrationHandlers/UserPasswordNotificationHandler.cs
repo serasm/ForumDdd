@@ -1,7 +1,5 @@
-﻿using Forum.Application.Configuration.DomainEvents;
-using Forum.Application.Configuration.Password;
+﻿using Forum.Application.Configuration.Password;
 using Forum.Application.Configuration.Processing;
-using Forum.Domain.User.Events;
 using MediatR;
 using System;
 using System.Threading;
@@ -9,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Forum.Application.Users.IntegrationHandlers
 {
-    public class UserPasswordNotificationHandler : INotificationHandler<DomainEventNotificationBase<UserPasswordEvent>>
+    public class UserPasswordNotificationHandler : INotificationHandler<UserPasswordNotification>
     {
         private readonly IPasswordGenerator _passwordGenerator;
         private readonly ICommandsScheduler _commandsScheduler;
@@ -23,7 +21,7 @@ namespace Forum.Application.Users.IntegrationHandlers
             this._commandsScheduler = commandsScheduler;
         }
 
-        public async Task Handle(DomainEventNotificationBase<UserPasswordEvent> notification, CancellationToken cancellationToken)
+        public async Task Handle(UserPasswordNotification notification, CancellationToken cancellationToken)
         {
             Console.WriteLine("Generowanie hasla");
             // generate password

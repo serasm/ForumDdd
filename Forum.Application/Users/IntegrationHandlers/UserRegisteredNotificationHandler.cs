@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Forum.Application.Users.IntegrationHandlers
 {
-    public class UserRegisteredNotificationHandler : INotificationHandler<DomainEventNotificationBase<UserRegisteredEvent>>
+    public class UserRegisteredNotificationHandler : INotificationHandler<UserRegisteredNotification>
     {
         private readonly ICommandsScheduler _commandsScheduler;
 
@@ -19,7 +19,7 @@ namespace Forum.Application.Users.IntegrationHandlers
             this._commandsScheduler = commandsScheduler;
         }
 
-        public async Task Handle(DomainEventNotificationBase<UserRegisteredEvent> notification, CancellationToken cancellationToken)
+        public async Task Handle(UserRegisteredNotification notification, CancellationToken cancellationToken)
         {
             Console.WriteLine("Wysylanie maila");
             // TODO: Send welcome e-mail to registered user

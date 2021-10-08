@@ -47,13 +47,16 @@ namespace Forum.Infrastructure.Processing
                 {
                     var genericDispatcherType = typeof(DomainEventNotificationBase<>).MakeGenericType(domainEvent.GetType());
 
-                    var result = Assembly
-                        .GetAssembly(typeof(DomainEventBase))
+                    var domainEventImp = Assembly
+                        .GetAssembly(typeof(EntryPoint))
                         .GetTypes()
-                        .Where(myType => myType.IsClass && !myType.IsAbstract && myType.IsSubclassOf(typeof(DomainEventNotificationBase<>)));
+                        .Single(myType => myType.IsClass && !myType.IsAbstract && myType.IsSubclassOf(genericDispatcherType));
 
-                    var domainEventNotification = (IDomainEventNotification<IDomainEvent>)Activator.CreateInstance(genericDispatcherType, domainEvent);
-                    await _mediator.Publish(domainEventNotification);
+                    if (domainEventImp != null)
+                    {
+                        var domainEventNotification = Activator.CreateInstance(domainEventImp, domainEvent);
+                        await _mediator.Publish(domainEventNotification);
+                    }
                 });
 
             await Task.WhenAll(tasks);
