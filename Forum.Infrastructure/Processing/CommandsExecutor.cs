@@ -1,27 +1,43 @@
-﻿using Forum.Application.Configuration.Commands;
+﻿using Autofac;
+using Forum.Application.Configuration.Commands;
 using MediatR;
 using System.Threading.Tasks;
 
 namespace Forum.Infrastructure.Processing
 {
-    public static class CommandsExecutor
+    internal class CommandsExecutor : ICommandsExecutor
     {
-        public static async Task Execute(ICommand command)
+        private ICompositionRoot _compositionRoot;
+
+        public CommandsExecutor(
+            ICompositionRoot compositionRoot
+            )
         {
-            using(var scope = CompositionRoot.BeginLifetimeScope())
+            this._compositionRoot = compositionRoot;
+        }
+
+        public async Task Execute(ICommand command)
+        {
+            using (var scope = this._compositionRoot.BeginLifetimeScope())
             {
-                var mediator = (IMediator)scope.ServiceProvider.GetService(typeof(IMediator));
+                var mediator = scope.Resolve<IMediator>();
                 await mediator.Send(command);
             }
         }
 
-        public static async Task<TResult> Execute<TResult>(ICommand<TResult> command)
+        public async Task<TResult> Execute<TResult>(ICommand<TResult> command)
         {
-            using (var scope = CompositionRoot.BeginLifetimeScope())
+            using (var scope = this._compositionRoot.BeginLifetimeScope())
             {
-                var mediator = (IMediator)scope.ServiceProvider.GetService(typeof(IMediator));
+                var mediator = scope.Resolve<IMediator>();
                 return await mediator.Send(command);
             }
         }
+    }
+
+    internal interface ICommandsExecutor
+    {
+        Task Execute(ICommand command);
+        Task<TResult> Execute<TResult>(ICommand<TResult> command);
     }
 }

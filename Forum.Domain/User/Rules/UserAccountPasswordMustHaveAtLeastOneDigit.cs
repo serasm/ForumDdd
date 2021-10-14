@@ -16,6 +16,6 @@ namespace Forum.Domain.User.Rules
 
         public string Message => "User password must contain at least one digit";
 
-        public bool IsBroken() => !(this._password.All(char.IsDigit));
+        public bool IsBroken() => !(this._password.Any(char.IsDigit));
     }
 }

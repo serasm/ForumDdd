@@ -1,20 +1,21 @@
-﻿using Forum.Application.Configuration.Password;
+﻿using Autofac;
+using Forum.Application.Configuration.Password;
 using Forum.Application.Users.DomainServices;
 using Forum.Domain.User;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Forum.Infrastructure.Domain
 {
-    public class DomainModule
+    public class DomainModule : Module
     {
-        public static IServiceCollection RegisterModule(
-            IServiceCollection services
-            )
+        protected override void Load(ContainerBuilder builder)
         {
-            services.AddTransient<IEmailAddressUniqueChecker, EmailAddressUniqueChecker>();
-            services.AddTransient<IPasswordGenerator, PasswordGenerator>();
+            builder.RegisterType<PasswordGenerator>()
+                .As<IPasswordGenerator>()
+                .InstancePerLifetimeScope();
 
-            return services;
+            builder.RegisterType<EmailAddressUniqueChecker>()
+                .As<IEmailAddressUniqueChecker>()
+                .InstancePerLifetimeScope();
         }
     }
 }

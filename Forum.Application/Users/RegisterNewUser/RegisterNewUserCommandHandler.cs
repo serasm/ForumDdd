@@ -1,20 +1,20 @@
-﻿using Forum.Application.Configuration.Queries;
+﻿using Forum.Application.Configuration.Commands;
 using Forum.Domain.Shared.Database;
 using Forum.Domain.User;
-using System;
+using MediatR;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Forum.Application.Users.RegisterNewUser
 {
-    public class RegisterNewUserQueryHandler : IQueryHandler<RegisterNewUserQuery, RegisteredUserDataDto>
+    public class RegisterNewUserCommandHandler : IRequestHandler<RegisterNewUserCommand, RegisteredUserDataDto>
     {
-        private readonly IUserRepository _userRepository;
+        private readonly IUsersRepository _userRepository;
         private readonly IEmailAddressUniqueChecker _emailAddressUniqueChecker;
         private readonly IUnitOfWork _unitOfWork;
 
-        public RegisterNewUserQueryHandler(
-            IUserRepository userRepository,
+        public RegisterNewUserCommandHandler(
+            IUsersRepository userRepository,
             IEmailAddressUniqueChecker emailAddressUniqueChecker,
             IUnitOfWork unitOfWork
             )
@@ -24,7 +24,7 @@ namespace Forum.Application.Users.RegisterNewUser
             this._unitOfWork = unitOfWork;
         }
 
-        public async Task<RegisteredUserDataDto> Handle(RegisterNewUserQuery request, CancellationToken cancellationToken)
+        public async Task<RegisteredUserDataDto> Handle(RegisterNewUserCommand request, CancellationToken cancellationToken)
         {
             var user = User.Register(request.Email, request.UserName, this._emailAddressUniqueChecker);
 

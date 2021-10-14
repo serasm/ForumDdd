@@ -1,18 +1,48 @@
-﻿using Forum.Application.Configuration.Processing;
-using Microsoft.Extensions.DependencyInjection;
+﻿using System.Reflection;
+using Autofac;
+using Forum.Application;
+using Forum.Application.Configuration.Commands;
+using Forum.Application.Configuration.DomainEvents;
+using Forum.Application.Configuration.Processing;
+using Forum.Infrastructure.Processing.InternalCommands;
+using MediatR;
 
 namespace Forum.Infrastructure.Processing
 {
-    public class ProcessingModule
+    public class ProcessingModule : Autofac.Module
     {
-        public static IServiceCollection RegisterModule(
-            IServiceCollection services
-            )
+        protected override void Load(ContainerBuilder builder)
         {
-            services.AddTransient<ICommandsScheduler, CommandsScheduler>();
-            services.AddTransient<IDomainEventsDispatcher, DomainEventsDispatcher>();
+            builder.RegisterType<CompositionRoot>()
+                .As<ICompositionRoot>()
+                .InstancePerLifetimeScope();
 
-            return services;
+            builder.RegisterType<CommandsExecutor>()
+                .As<ICommandsExecutor>()
+                .InstancePerLifetimeScope();
+
+            builder.RegisterType<DomainEventsDispatcher>()
+                .As<IDomainEventsDispatcher>()
+                .InstancePerLifetimeScope();
+
+            builder.RegisterAssemblyTypes(typeof(EntryPoint).GetTypeInfo().Assembly)
+                .AsClosedTypesOf(typeof(IDomainEventNotification<>)).InstancePerDependency();
+
+            builder.RegisterGenericDecorator(
+                typeof(DomainEventsDispatcherNotificationHandlerDecorator<>),
+                typeof(INotificationHandler<>));
+
+            builder.RegisterGenericDecorator(
+                typeof(UnitOfWorkCommandHandlerWithResultDecorator<,>),
+                typeof(IRequestHandler<,>));
+
+            builder.RegisterType<CommandsDispatcher>()
+                .As<ICommandsDispatcher>()
+                .InstancePerLifetimeScope();
+
+            builder.RegisterType<CommandsScheduler>()
+                .As<ICommandsScheduler>()
+                .InstancePerLifetimeScope();
         }
     }
 }

@@ -1,4 +1,6 @@
 ﻿using Forum.Domain.User;
+using Forum.Infrastructure.Processing.ExternalServicesCommands;
+using Forum.Infrastructure.Processing.InternalCommands;
 using Microsoft.EntityFrameworkCore;
 
 namespace Forum.Infrastructure.Database
@@ -6,6 +8,8 @@ namespace Forum.Infrastructure.Database
     public class UsersContext : DbContext
     {
         public DbSet<User> Users { get; set; }
+        public DbSet<InternalCommand> InternalCommands { get; set; }
+        public DbSet<ExternalServicesMessage> ExternalServicesMessages { get; set; }
 
         public UsersContext() : base() {}
 

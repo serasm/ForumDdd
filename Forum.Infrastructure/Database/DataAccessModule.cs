@@ -1,33 +1,48 @@
-﻿using Forum.Application.Configuration.Data;
+﻿using Autofac;
+using Forum.Application.Configuration.Data;
 using Forum.Domain.Shared.Database;
 using Forum.Domain.User;
 using Forum.Infrastructure.Domain;
 using Forum.Infrastructure.Domain.Users;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Forum.Infrastructure.Database
 {
-    public class DataAccessModule
+    public class DataAccessModule : Autofac.Module
     {
-        public static IServiceCollection RegisterModule(
-            IServiceCollection services,
-            string connectionString
-            )
+        private readonly string _databaseConnectionString;
+
+        public DataAccessModule(string databaseConnectionString)
         {
-            services.AddTransient<ISqlConnectionFactory>(s => new SqlConnectionFactory(connectionString));
+            this._databaseConnectionString = databaseConnectionString;
+        }
 
-            services.AddTransient<IUnitOfWork, UnitOfWork>();
+        protected override void Load(ContainerBuilder builder)
+        {
+            builder.RegisterType<SqlConnectionFactory>()
+                .As<ISqlConnectionFactory>()
+                .WithParameter("connectionString", _databaseConnectionString)
+                .InstancePerLifetimeScope();
 
-            services.AddTransient<IUserRepository, UsersRepository>();
+            builder.RegisterType<UnitOfWork>()
+                .As<IUnitOfWork>()
+                .InstancePerLifetimeScope();
 
-            services.AddDbContext<UsersContext>(
-                options => options.UseSqlServer(
-                    connectionString, 
-                    b => b.MigrationsAssembly(typeof(DataAccessModule).Assembly.FullName)
-                ));
+            builder.RegisterType<UsersRepository>()
+                .As<IUsersRepository>()
+                .InstancePerLifetimeScope();
 
-            return services;
+            builder
+                .Register(c =>
+                {
+                    var dbContextOptionsBuilder = new DbContextOptionsBuilder<UsersContext>();
+                    dbContextOptionsBuilder.UseSqlServer(_databaseConnectionString);
+
+                    return new UsersContext(dbContextOptionsBuilder.Options);
+                })
+                .AsSelf()
+                .As<DbContext>()
+                .InstancePerLifetimeScope();
         }
     }
 }

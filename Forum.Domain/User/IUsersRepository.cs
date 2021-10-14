@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 
 namespace Forum.Domain.User
 {
-    public interface IUserRepository
+    public interface IUsersRepository
     {
         Task<User> GetByIdAsync(int id);
         Task<User> GetByUniqueIdAsync(Guid uniqueId);

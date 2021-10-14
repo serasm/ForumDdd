@@ -7,7 +7,7 @@ namespace Forum.Infrastructure.Domain
 {
     public class PasswordGenerator : IPasswordGenerator
     {
-        private int PasswordLength;
+        private int PasswordLength = 10;
 
         private RNGCryptoServiceProvider Provider;
 
@@ -17,12 +17,8 @@ namespace Forum.Infrastructure.Domain
         private static string SpecialCharacters = "!@#$%^&*()-_=+<,>.";
         private string AllChar = CapitalLetters + SmallLetters + Digits + SpecialCharacters;
 
-        public PasswordGenerator(
-            int passwordLength = 20
-            )
+        public PasswordGenerator()
         {
-            PasswordLength = passwordLength;
-
             Provider = new RNGCryptoServiceProvider();
         }
 
@@ -49,6 +45,8 @@ namespace Forum.Infrastructure.Domain
 
             return c;
         }
+
+        public void SetPasswordLength(int length) => this.PasswordLength = length;
 
         public string Generate()
         {

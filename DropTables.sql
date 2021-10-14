@@ -10,6 +10,9 @@ GO
 DROP TABLE app.InternalCommands
 GO
 
+DROP TABLE app.ExternalServiceMessages
+GO
+
 DROP SCHEMA forum
 GO
 

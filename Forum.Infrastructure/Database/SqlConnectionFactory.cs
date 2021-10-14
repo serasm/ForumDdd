@@ -11,10 +11,10 @@ namespace Forum.Infrastructure.Database
         private IDbConnection _connection;
 
         public SqlConnectionFactory(
-            string connString
+            string connectionString
             )
         {
-            this._connectionString = connString;
+            this._connectionString = connectionString;
         }
 
         public void Dispose()

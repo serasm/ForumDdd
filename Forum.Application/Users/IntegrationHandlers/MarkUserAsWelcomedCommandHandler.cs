@@ -1,21 +1,17 @@
 ﻿using Forum.Application.Configuration.Commands;
 using Forum.Domain.User;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace Forum.Application.Users.IntegrationHandlers
 {
-    public class MarkUserAsWelcomedCommandHandler : ICommandHandler<MarkUserAsWelcomedCommand, Unit>
+    public class MarkUserAsWelcomedCommandHandler : IRequestHandler<MarkUserAsWelcomedCommand, Unit>
     {
-        private readonly IUserRepository _userRepository;
+        private readonly IUsersRepository _userRepository;
 
         public MarkUserAsWelcomedCommandHandler(
-            IUserRepository userRepository
+            IUsersRepository userRepository
             )
         {
             this._userRepository = userRepository;

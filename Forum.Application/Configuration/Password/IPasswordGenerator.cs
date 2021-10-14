@@ -2,6 +2,7 @@
 {
     public interface IPasswordGenerator
     {
+        public void SetPasswordLength(int length);
         string Generate();
     }
 }

@@ -52,18 +52,18 @@ namespace Forum.Infrastructure.Domain.Users
 
                 y.OwnsOne<Address>(Address, x =>
                 {
-                    x.Property(s => s.BuildingNumber).IsRequired(false);
-                    x.Property(s => s.FlatNumber).IsRequired(false);
-                    x.Property(s => s.PostCode).IsRequired(false);
-                    x.Property(s => s.Street).IsRequired(false);
-                    x.Property(s => s.Town).IsRequired(false);
+                    x.Property(s => s.BuildingNumber).HasColumnName("BuildingNumber").IsRequired(false);
+                    x.Property(s => s.FlatNumber).HasColumnName("FlatNumber").IsRequired(false);
+                    x.Property(s => s.PostCode).HasColumnName("PostCode").IsRequired(false);
+                    x.Property(s => s.Street).HasColumnName("Street").IsRequired(false);
+                    x.Property(s => s.Town).HasColumnName("Town").IsRequired(false);
                 });
 
                 y.OwnsOne<IdentificationData>(IdentificationData, a =>
                 {
-                    a.Property(s => s.FirstName).IsRequired(false);
-                    a.Property(s => s.MiddleName).IsRequired(false);
-                    a.Property(s => s.LastName).IsRequired(false);
+                    a.Property(s => s.FirstName).HasColumnName("FirstName").IsRequired(false);
+                    a.Property(s => s.MiddleName).HasColumnName("MiddleName").IsRequired(false);
+                    a.Property(s => s.LastName).HasColumnName("LastName").IsRequired(false);
                 });
             });
         }

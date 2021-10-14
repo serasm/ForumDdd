@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Forum.Infrastructure.Domain.Users
 {
-    public class UsersRepository : IUserRepository
+    public class UsersRepository : IUsersRepository
     {
         private readonly UsersContext _usersContext;
 
@@ -30,12 +30,7 @@ namespace Forum.Infrastructure.Domain.Users
                     UsersEntityTypeConfiguration.Credentials
                 )
                 .IncludePaths(
-                    UsersEntityTypeConfiguration.Details,
-                    UsersEntityTypeConfiguration.Address
-                )
-                .IncludePaths(
-                    UsersEntityTypeConfiguration.Details,
-                    UsersEntityTypeConfiguration.IdentificationData
+                    UsersEntityTypeConfiguration.Details
                 )
                 .SingleOrDefaultAsync(x => x.Id == id);
         }
@@ -47,12 +42,7 @@ namespace Forum.Infrastructure.Domain.Users
                     UsersEntityTypeConfiguration.Credentials
                 )
                 .IncludePaths(
-                    UsersEntityTypeConfiguration.Details,
-                    UsersEntityTypeConfiguration.Address
-                )
-                .IncludePaths(
-                    UsersEntityTypeConfiguration.Details,
-                    UsersEntityTypeConfiguration.IdentificationData
+                    UsersEntityTypeConfiguration.Details
                 )
                 .SingleOrDefaultAsync(x => x.UniqueId == uniqueId);
         }

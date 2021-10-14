@@ -44,7 +44,7 @@ namespace Forum.Api.Controllers
         [HttpPost]
         public async Task<RegisteredUserDataDto> Post([FromBody]UserRegistrationForm value)
         {
-            return await _mediator.Send(new RegisterNewUserQuery(value.Email, value.UserName));
+            return await _mediator.Send(new RegisterNewUserCommand(Guid.NewGuid(), value.Email, value.UserName));
         }
 
         // PUT api/<UsersController>/5

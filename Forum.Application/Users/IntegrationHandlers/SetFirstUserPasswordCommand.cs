@@ -13,12 +13,12 @@ namespace Forum.Application.Users.IntegrationHandlers
         [JsonConstructor]
         public SetFirstUserPasswordCommand(
             Guid id,
-            Guid uniqueUserId,
-            string passwd
+            string password,
+            Guid uniqueUserId
             ) : base(id)
         {
             this.UniqueUserId = uniqueUserId;
-            this.Password = passwd;
+            this.Password = password;
         }
     }
 }

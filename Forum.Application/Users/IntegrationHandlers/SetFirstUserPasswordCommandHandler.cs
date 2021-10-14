@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 namespace Forum.Application.Users.IntegrationHandlers
 {
-    public class SetFirstUserPasswordCommandHandler : ICommandHandler<SetFirstUserPasswordCommand, Unit>
+    public class SetFirstUserPasswordCommandHandler : IRequestHandler<SetFirstUserPasswordCommand, Unit>
     {
-        private readonly IUserRepository _userRepository;
+        private readonly IUsersRepository _userRepository;
 
         public SetFirstUserPasswordCommandHandler(
-            IUserRepository userRepository
+            IUsersRepository userRepository
             )
         {
             this._userRepository = userRepository;

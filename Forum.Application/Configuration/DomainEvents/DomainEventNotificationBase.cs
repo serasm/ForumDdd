@@ -22,7 +22,7 @@ namespace Forum.Application.Configuration.DomainEvents
     public class DomainEventNotificationBase<T> : IDomainEventNotification<T> where T : IDomainEvent
     {
         [JsonIgnore]
-        public T DomainEvent { get; }
+        public T DomainEvent { get; private set; }
 
         public Guid Id { get; }
 
@@ -32,11 +32,6 @@ namespace Forum.Application.Configuration.DomainEvents
         {
             this.Id = Guid.NewGuid();
             this.DomainEvent = domainEvent;
-        }
-
-        protected DomainEventNotificationBase(Guid id)
-        {
-            this.Id = id;
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using Forum.Application.Configuration.DomainEvents;
 using Forum.Domain.User.Events;
+using Newtonsoft.Json;
 using System;
-using System.Text.Json.Serialization;
 
 namespace Forum.Application.Users.IntegrationHandlers
 {
